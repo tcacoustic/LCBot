@@ -405,24 +405,11 @@ CATEGORY_HINTS = {
     "STOP": "Why it should be stopped, and what happens next (refund, cancel).",
     "OTHER": "What Ops need to do.",
 }
-# Each request type's questions, asked one by one in /request and as
-# required fields in the App. (key, question, buttons or None for typed, hint)
-REQUEST_QUESTIONS = {
-    "DATE": [("reason", "Reason", None, "e.g. Customer is away on the original date."),
-             ("agreed", "Customer agreed to the new date?", ["Yes", "No"], "")],
-    "ADDRESS": [("address", "New address", None, "Full address, with unit no. and postal code."),
-                ("reason", "Reason", None, "e.g. Customer moved office.")],
-    "PRODUCT": [("current", "Current item", None, "Model and colour, e.g. Era 100, Black."),
-                ("change_to", "Change to", None, "Model and colour, e.g. Era 100, White."),
-                ("price", "Price difference?", ["Yes", "No", "Not sure"], "")],
-    "STOP": [("reason", "Reason", None, "e.g. Customer ordered twice by mistake."),
-             ("next", "What happens next?", ["Refund", "Cancel", "Redeliver later"], "")],
-    "OTHER": [("todo", "What do Ops need to do?", None,
-               "e.g. Call the customer 30 min before arriving. No phone or ID numbers.")],
-}
-# Types asked as one free-text box: no "Anything else?" step, and Ops and the
-# sheet get the text as typed, without a label.
-ONE_BOX = {"OTHER"}
+# Every type is one free-text box again (as before 5 Nov): Ops and the sheet
+# get the text as typed, with no "Reason:" style labels.
+# (key, question, buttons or None for typed, hint)
+REQUEST_QUESTIONS = {key: [("details", "Details", None, hint)] for key, hint in CATEGORY_HINTS.items()}
+ONE_BOX = set(REQUEST_QUESTIONS)
 
 
 # How each answer is labelled for Ops (the question, said as a heading).
@@ -566,6 +553,12 @@ def step_prompt(step: int, d: dict) -> tuple:
                     rows_with_back([[InlineKeyboardButton("Nothing else", callback_data="sr:q:none")]]))
         key, label, options, hint = qs[i]
         so_far = d.get("answers", {}).get(key)
+        if d["category"] in ONE_BOX:
+            text = (head + "Now the <b>details</b>, as fully as you can.\n"
+                    f"<i>{esc(hint)}</i>\n\nPlease don't include phone or ID numbers.")
+            if so_far:
+                text += f"\n\nSo far: {esc(so_far)}. Send it again or a new one."
+            return text, rows_with_back([])
         count = f"{i + 1} of {len(qs)} · " if len(qs) > 1 else ""
         text = head + f"<b>{count}{esc(label)}{'' if label.endswith('?') else '?'}</b>"
         if hint:
