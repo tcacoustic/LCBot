@@ -31,7 +31,7 @@ Each team gets its own Home screen in the App. Admins get an 🛡 Admin switch (
 | Bot owner inside the bot | Railway env var `ADMIN_IDS` (Telegram user IDs) | Add the new owner's ID. Remove the old owner's on their last day |
 | Hosting | Railway project "livechat-agent-bot": live service + **LCBot Test** service | Invite the new owner as admin; check billing |
 | Code | GitHub [tcacoustic/LCBot](https://github.com/tcacoustic/LCBot) | New owner needs admin access |
-| Ops sheet link | Google Apps Script project "Special Req – bot link" (separate from the sheet's own script) + the "Special Req" tab of the 🇸🇬 SG B2C Order Entry Tracker | Share or transfer the script project so it keeps running after the old owner's account closes |
+| Ops sheet link | Google Apps Script project "Special Req – bot link" (separate from the sheet's own script) + the "Special Req" tab of the 🇸🇬 SG B2C Order Entry Tracker | Sharing isn't enough: the web app deployment and the tick trigger run **as the person who made them** and stop when that account closes. Someone staying (best: a shared team account from IT) must deploy it and run `installTrigger` under their own account, then put the new Web app URL and secret in Railway. Steps are at the top of [docs/ops-requests-sheet.gs](docs/ops-requests-sheet.gs). The sheet's own daily "open requests" email script has a timed trigger too: check its owner under Triggers |
 | Data warehouse | `tcacoustic/tc-data-warehouse`, plan #378 (Wilson owns it) | Nothing to transfer. Schema changes go to Wilson as warehouse PRs |
 | Telegram chats the bot works in | The groups in section 4 | Make the new owner an admin of each group, so they can add or remove the bot |
 | Claude artifacts (ideas page, App vision, tutorial videos, team guide, test checklist, On-Site launch prep, On-Site quick-start guide, handover page) | The previous owner's Claude account | Share each with the new owner before the last day. They stop working when the account closes, so ask IT whether to copy them |
@@ -131,7 +131,9 @@ FS staff do home visits and recces before a sale, the same work as On-Site speci
 - Ask the FS lead. Their daily screens change, so trial it with one store first.
 - Moving existing FS people into On-Site is a data change: tell Wilson first. Check whether the warehouse accepts a new visit type, or whether that needs a warehouse PR.
 
-**How:** mockup first (Claude can make one with made-up data), then build it as one release PR, test with one store, then ship. If FS stays its own team instead, a smaller fix is a "Your handovers" list on FS Home showing each handed-over case as Waiting / Taken by… / Booked for… (today FS only see a case once a time is booked).
+**Design (agreed 27 Nov–2 Dec):** use the App's house look, like every other team (Archivo font, black header with the orange team line, white cards, one orange button per screen). **Recce** gets a grey tag, because teal already means "Arranging" and colours are kept for status. The Me tab shows visit counts (Visits, Recce, Set up, Fix) with **no pay line**. The screens are Today (next visit, later today, "+ Add a customer"), Add a customer (Type, Who goes?, when, customer), Visits and Me. A clickable preview with made-up data is on the test bot: `/fspreview` (owner only, PR #88, test only, never ship it).
+
+**How:** mockup first (done, see Design above), then build it as one release PR, test with one store, then ship. If FS stays its own team instead, a smaller fix is a "Your handovers" list on FS Home showing each handed-over case as Waiting / Taken by… / Booked for… (today FS only see a case once a time is booked).
 
 ## 7. Handover checklist
 
