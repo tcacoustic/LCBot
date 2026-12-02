@@ -5322,7 +5322,7 @@ async function loadRequest() {
       }
       h += '</div>';
     }
-    h += '<div class="fld"><label>Anything else? (optional)</label>'
+    if (!cat.oneBox) h += '<div class="fld"><label>Anything else? (optional)</label>'
        + '<div class="note" style="margin:0 0 6px">No phone or ID numbers.</div>'
        + '<textarea id="rq_details" rows="2">' + esc(f.details || '') + '</textarea></div>';
   }

@@ -417,9 +417,12 @@ REQUEST_QUESTIONS = {
                 ("price", "Price difference?", ["Yes", "No", "Not sure"], "")],
     "STOP": [("reason", "Reason", None, "e.g. Customer ordered twice by mistake."),
              ("next", "What happens next?", ["Refund", "Cancel", "Redeliver later"], "")],
-    "OTHER": [("todo", "What Ops need to do", None, "e.g. Call the customer 30 min before arriving."),
-              ("reason", "Reason", None, "")],
+    "OTHER": [("todo", "What do Ops need to do?", None,
+               "e.g. Call the customer 30 min before arriving. No phone or ID numbers.")],
 }
+# Types asked as one free-text box: no "Anything else?" step, and Ops and the
+# sheet get the text as typed, without a label.
+ONE_BOX = {"OTHER"}
 
 
 # How each answer is labelled for Ops (the question, said as a heading).
@@ -430,11 +433,21 @@ OPS_LABEL_SET = {"Reason", "New address", "Current item", "Change to", "What Ops
 
 def compose_details(category: str, answers: dict, extra: str = "") -> str:
     """The answers as labelled lines: what Ops see and the sheet's Description."""
+    if category in ONE_BOX:
+        parts = [answers.get(key, "").strip() for key, _, _, _ in REQUEST_QUESTIONS[category]]
+        return "\n".join(p for p in parts if p)[:2000]   # no "Anything else?" for these
     lines = [f"{OPS_LABELS.get(key, label)}: {answers.get(key, '').strip()}"
              for key, label, _, _ in REQUEST_QUESTIONS[category]]
     if extra.strip():
         lines.append(f"Other: {extra.strip()}")
     return "\n".join(lines)[:2000]
+
+
+def questions_end(category: str) -> int:
+    """How many chat steps a type has: its questions, plus "Anything else?"
+    unless it's a one-box type."""
+    n = len(REQUEST_QUESTIONS[category])
+    return n if category in ONE_BOX else n + 1
 
 
 def missing_answer(category: str, answers: dict) -> str:
@@ -553,7 +566,8 @@ def step_prompt(step: int, d: dict) -> tuple:
                     rows_with_back([[InlineKeyboardButton("Nothing else", callback_data="sr:q:none")]]))
         key, label, options, hint = qs[i]
         so_far = d.get("answers", {}).get(key)
-        text = head + f"<b>{i + 1} of {len(qs)} · {esc(label)}{'' if label.endswith('?') else '?'}</b>"
+        count = f"{i + 1} of {len(qs)} · " if len(qs) > 1 else ""
+        text = head + f"<b>{count}{esc(label)}{'' if label.endswith('?') else '?'}</b>"
         if hint:
             text += f"\n<i>{esc(hint)}</i>"
         if so_far and not options:
@@ -609,7 +623,7 @@ async def on_request_back(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         return await show_step(update, context, R_DETAILS)
     step = PREVIOUS.get(here, R_ORDER)
     if step == R_DETAILS:                               # back to "Anything else?"
-        d["qi"] = len(REQUEST_QUESTIONS[d["category"]])
+        d["qi"] = questions_end(d["category"]) - 1
     return await show_step(update, context, step)
 
 
@@ -664,7 +678,7 @@ async def on_request_category(update: Update, context: ContextTypes.DEFAULT_TYPE
 async def next_question(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     d = context.user_data["sr"]
     d["qi"] = d.get("qi", 0) + 1
-    if d["qi"] > len(REQUEST_QUESTIONS[d["category"]]):
+    if d["qi"] >= questions_end(d["category"]):
         d["details"] = compose_details(d["category"], d["answers"], d.get("extra", ""))
         return await show_step(update, context, R_DATE)
     return await show_step(update, context, R_DETAILS)
@@ -1354,7 +1368,7 @@ def request_form_payload(user_id: int, country: str = "") -> dict:
     return {
         "country": country,
         "countries": [{"key": k, "name": n} for k, n in REQUEST_COUNTRIES],
-        "categories": [{"key": k, "name": n, "hint": CATEGORY_HINTS[k],
+        "categories": [{"key": k, "name": n, "hint": CATEGORY_HINTS[k], "oneBox": k in ONE_BOX,
                         "questions": [{"key": qk, "label": ql, "options": qo, "hint": qh}
                                       for qk, ql, qo, qh in REQUEST_QUESTIONS[k]]}
                        for k, n in REQUEST_CATEGORIES],
