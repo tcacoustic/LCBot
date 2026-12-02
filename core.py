@@ -5315,7 +5315,7 @@ async function loadRequest() {
         h += '<div class="pick">' + qn.options.map(o => '<button data-rqq="' + qn.key + '" data-rqv="' + esc(o) + '" class="'
            + (f.answers[qn.key] === o ? 'on' : '') + '">' + esc(o) + '</button>').join('') + '</div>';
       } else {
-        const tag = qn.key === 'address' || qn.key === 'todo' ? 'textarea rows="2"' : 'input';
+        const tag = qn.key === 'address' || qn.key === 'todo' || qn.key === 'details' ? 'textarea rows="2"' : 'input';
         h += (qn.hint ? '<div class="note" style="margin:0 0 6px">' + esc(qn.hint) + '</div>' : '')
            + '<' + tag + ' data-rqa="' + qn.key + '"' + (tag === 'input' ? ' value="' + esc(f.answers[qn.key] || '') + '">'
              : '>' + esc(f.answers[qn.key] || '') + '</textarea>');
