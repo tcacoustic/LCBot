@@ -754,7 +754,7 @@ def set_time(appt_id: str, user_id: int, day: str, hhmm: str) -> tuple:
 
 
 def onsite_fyi_ids() -> list:
-    """Who gets the Booked FYI: admins looking after On-Site (e.g. Zoe), not
+    """Who gets the Booked FYI: admins looking after On-Site (e.g. the On-Site manager), not
     the owner or Admin for all teams."""
     return [r["user_id"] for r in data.agents(status="active", role="admin")
             if not is_owner(r["user_id"]) and not is_full_admin(r["user_id"])
