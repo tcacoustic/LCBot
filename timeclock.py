@@ -834,8 +834,9 @@ async def cmd_audit(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def cmd_timesheet(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Everyone's hours for a month, or one agent's shifts with entry numbers."""
-    if not is_admin(update.effective_user.id):
+    """Everyone's hours for a month, or one agent's shifts with entry numbers.
+    Shows pay, so only the owner and admins who look after Livechat."""
+    if not admin_for(update.effective_user.id, "LIVECHAT"):
         return
 
     # "week" anywhere in the command switches to the current week
