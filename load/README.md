@@ -1,7 +1,7 @@
 # Moving LC Bot's SQLite data into the warehouse (#383)
 
 Two scripts, no data. The snapshots, the merge list and the expected-differences list stay on
-Wilson's Mac, outside this repo: it is public.
+the AI lead's Mac, outside this repo: it is public.
 
 - `lcload.py` loads a SQLite snapshot into `lc_bot` or `lc_bot_dev`. It links people to
   `identity.people` by Telegram id, creates the rest through the schema's `add_person`, sets the
