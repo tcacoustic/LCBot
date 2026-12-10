@@ -43,7 +43,7 @@ Each video has the same shape:
 
 | On screen | 🎙 Say |
 |---|---|
-| Point at the round 🔧 at the top right. | "Stuck, or have an idea? Tap the wrench. It goes straight to Zoe." |
+| Point at the round 🔧 at the top right. | "Stuck, or have an idea? Tap the wrench. It goes straight to the bot's admins." |
 | Type `/help` in the chat. | "And for anything that isn't in the App, type /help." |
 
 ---
