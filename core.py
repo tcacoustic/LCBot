@@ -2620,6 +2620,7 @@ ADMIN_GROUPS = [
         ("fixtime", "Correct a time entry"),
         ("week", "The week at a glance — or /week W36"),
         ("timesheet", "Hours — add @handle, week or W37"),
+        ("payroll", "Shifts and pay as CSV — add 2026-11 for a month"),
         ("audit", "Rostered vs actually clocked"),
         ("addtime", "Record a missed shift"),
         ("addreview", "Credit a Google review"),
@@ -2631,7 +2632,6 @@ OWNER_EXTRA = [
     ("makeadmin", "Give someone admin rights"),
     ("removeadmin", "Take admin rights away"),
     ("setrate", "Set the hourly rate"),
-    ("payroll", "Export shifts as CSV"),
     ("export", "This week's board as CSV"),
     ("chatid", "Show this chat's ID"),
 ]

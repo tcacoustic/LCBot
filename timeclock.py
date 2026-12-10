@@ -963,8 +963,9 @@ async def cmd_timesheet(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 
 
 async def cmd_payroll(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """CSV: one row per shift — date, hours, rate, pay."""
-    if not is_owner(update.effective_user.id):
+    """CSV: one row per shift — date, hours, rate, pay. The owner and admins
+    who look after Livechat (Admin for: Livechat or All teams)."""
+    if not admin_for(update.effective_user.id, "LIVECHAT"):
         return
     first = parse_month(context.args)
     _, last = month_bounds(first)
