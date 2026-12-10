@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-**Always read [HANDOVER.md](HANDOVER.md) first and follow its house rules** (section 9): test bot first, live only when the owner says "ship", made-up data only, no secrets, database changes go to Wilson, and explain things in plain words because the owner isn't technical.
+**Always read [HANDOVER.md](HANDOVER.md) first and follow its house rules** (section 9): test bot first, live only when the owner says "ship", made-up data only, no secrets, database changes go to the AI lead, and explain things in plain words because the owner isn't technical.
 
 ## Which repo to work through
 

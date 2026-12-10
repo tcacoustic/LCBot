@@ -10,7 +10,7 @@ Short messages to paste into Telegram for teams that won't watch a video (e.g. o
 > We're moving handovers, special requests and visits into one Telegram bot.
 >
 > **1.** Open **@SHBot** and tap **Start**.
-> **2.** Wait for a ✅ message: Zoe approves everyone by hand.
+> **2.** Wait for a ✅ message: an admin approves everyone by hand.
 > **3.** Tap **App** (next to the message box). You'll land on your team's **Home**.
 >
 > Stuck, or have an idea? Tap the **🔧** at the top right of the App, or send **/feedback** to the bot.

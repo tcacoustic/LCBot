@@ -7,8 +7,8 @@ from core import *  # noqa: F401,F403
 
 async def cmd_support(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """/support           — show who you list as support
-       /support Zoe       — set it for yourself
-       /support team Zoe  — admins: set the default for everyone"""
+       /support Alex       — set it for yourself
+       /support team Alex  — admins: set the default for everyone"""
     if update.effective_chat.type != constants.ChatType.PRIVATE:
         return
     if not await gate(update):
@@ -21,7 +21,7 @@ async def cmd_support(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             await update.message.reply_text("Only admins can set the team default.")
             return
         if len(args) < 2:
-            await update.message.reply_text("Usage: /support team Zoe")
+            await update.message.reply_text("Usage: /support team Alex")
             return
         value = " ".join(args[1:]).strip()
         async with write_lock:
@@ -44,9 +44,9 @@ async def cmd_support(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
             "<i>(your own setting)</i>" if own
             else ("<i>(team default)</i>" if team else "<i>(defaults to your own name)</i>")
         )
-        lines.append("\nChange it with <code>/support Zoe</code>")
+        lines.append("\nChange it with <code>/support Alex</code>")
         if is_admin(user.id):
-            lines.append("Set it for everyone with <code>/support team Zoe</code>")
+            lines.append("Set it for everyone with <code>/support team Alex</code>")
         lines.append("Clear yours with <code>/support reset</code>")
         await update.message.reply_text(
             "\n".join(lines), parse_mode=constants.ParseMode.HTML
