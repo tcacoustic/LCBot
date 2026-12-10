@@ -834,8 +834,9 @@ async def cmd_audit(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def cmd_timesheet(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Everyone's hours for a month, or one agent's shifts with entry numbers."""
-    if not is_admin(update.effective_user.id):
+    """Everyone's hours for a month, or one agent's shifts with entry numbers.
+    Shows pay, so only the owner and admins who look after Livechat."""
+    if not admin_for(update.effective_user.id, "LIVECHAT"):
         return
 
     # "week" anywhere in the command switches to the current week
@@ -963,8 +964,9 @@ async def cmd_timesheet(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 
 
 async def cmd_payroll(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """CSV: one row per shift — date, hours, rate, pay."""
-    if not is_owner(update.effective_user.id):
+    """CSV: one row per shift — date, hours, rate, pay. The owner and admins
+    who look after Livechat (Admin for: Livechat or All teams)."""
+    if not admin_for(update.effective_user.id, "LIVECHAT"):
         return
     first = parse_month(context.args)
     _, last = month_bounds(first)
