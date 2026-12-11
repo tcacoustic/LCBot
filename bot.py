@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import log_guard
+
+log_guard.install()  # first, before core configures logging: no bot token reaches Railway's logs
+
 from core import *  # noqa: F401,F403
 from board import *  # noqa: F401,F403
 from people import *  # noqa: F401,F403
