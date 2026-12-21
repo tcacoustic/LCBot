@@ -261,7 +261,7 @@ async def on_handover_pick(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         return await finish_handover(update, context)
 
     if choice != "back":
-        keep.symmetric_difference_update({int(choice)})
+        keep.symmetric_difference_update({choice})
     await query.answer()
     try:
         await query.edit_message_text(
