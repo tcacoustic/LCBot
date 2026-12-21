@@ -538,7 +538,7 @@ def main() -> None:
     app.add_handler(CommandHandler("postupdate", cmd_postupdate))   # /linkchat: the old name
     app.add_handler(CallbackQueryHandler(on_store_close, pattern=r"^sc:x:[0-9a-f-]{36}$"))
     app.add_handler(CallbackQueryHandler(on_store_reopen, pattern=r"^sc:o:[0-9a-f-]{36}$"))
-    app.add_handler(CallbackQueryHandler(on_store_pick, pattern=r"^sc:[hn]:[0-9a-f-]{36}$"))
+    app.add_handler(CallbackQueryHandler(on_store_chat_pick, pattern=r"^sc:[hn]:[0-9a-f-]{36}$"))
     app.add_handler(CommandHandler("cases", cmd_cases))
     app.add_handler(CommandHandler("pmalerts", cmd_pmalerts))
     app.add_handler(CommandHandler("report", cmd_report))
