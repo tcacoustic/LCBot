@@ -1184,7 +1184,7 @@ async def on_store_close(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     await query.answer(f"Closed on the {'Online' if side == 'on' else 'SH'} side ✓")
 
 
-async def on_store_pick(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def on_store_chat_pick(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """sc:h:<id> I'll help · sc:n:<id> Not needed — a PM's answer to a new SH
     case in a store chat. Not needed counts as Online's close; SH isn't told."""
     query = update.callback_query
